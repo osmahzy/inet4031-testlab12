@@ -1,46 +1,48 @@
-# Docker Lab: Containerizing a Three-Tier Application
-**INET 4031 - Introductions to Systems**
+# inet4031-testlab12
 
-This lab introduces Docker and Docker Compose by having you containerize a
-real, multi-service application. You will package three components: Apache,
-Flask, and MariaDB. These will be packaged into separate containers and wired together so they function as a complete application.
+## Project Overview
+This lab containerizes a three-tier IT ticket management application using Docker and Docker Compose. The application consists of three services: Apache (reverse proxy), Flask (Python web API), and MariaDB (relational database). Each service runs in its own container and they communicate over a shared Docker network.
 
-The application code and scaffolding are provided. Your job is to complete the Dockerfiles, verify the stack runs correctly, and document your work below.
+## Prerequisites
+- Ubuntu 24.04 Server VM
+- Docker 29.x installed
+- Docker Compose v2 installed
+- Port 80 available (stop any existing Apache with `sudo systemctl stop apache2`)
 
-> **Directions and explanations for this lab are on the repository Wiki.**
-> Refer to the Wiki pages for step-by-step instructions.
+## Getting Started
+Clone the repository and navigate into it:
 
----
+git clone https://github.com/Programming-Mellow/inet4031-testlab12.git
+cd inet4031-testlab12
 
-*The sections below are for you to fill out. Replace each placeholder with your own content before submitting. Having a detailed README is the best practice for showing your work in future GitHub repositories.*
+Copy the environment file and fill in your credentials:
 
----
+cp .env.example .env
+nano .env
 
-# Project Overview
+Build and start the stack:
 
-<!-- Briefly describe what this application does in your own words.
-     What problem does it solve? What does a user interact with? -->
+docker compose up --build
 
-# Prerequisites
+## Configuration
+Environment variables are stored in .env (never committed to version control):
+- DB_ROOT_PASSWORD - MariaDB root password
+- DB_NAME - Database name (ticketdb)
+- DB_USER - Flask database user
+- DB_PASSWORD - Flask database user password
 
-<!-- List what needs to be installed or configured on the VM before this lab
-     will work. Include Docker, Docker Compose, and anything else required. -->
+## Verification
+Check container health:
 
-# Getting Started
+docker compose ps
 
-<!-- Explain how a new teammate would bring this stack up from a fresh clone.
-     Walk through every command they need to run, in order. -->
+Test the health endpoint:
 
-# Configuration
+curl http://localhost:80/health
 
-<!-- Explain the .env file: what it is, what variables it contains,
-     and what a teammate needs to provide that is not in this repository. -->
+Run the check script:
 
-# Verification
+chmod +x check-lab.sh
+./check-lab.sh
 
-<!-- Describe how to confirm the stack is running correctly.
-     Reference the check script and what a passing run looks like. -->
-
-# Feedback (Optional)
-
-<!-- Do you have any feedback you would like to give us after completing this lab? What are some things you enjoyed? What about others that you felt was lackluster? Or maybe there was something that we missed that you'd love for us to touch on! This will help us improve the INET 4031 lab experience. We appreciate everything we can get!  -->
+All 9 checks should pass.
